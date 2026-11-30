@@ -1,0 +1,16 @@
+name: conda-fraude-tree
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - xgboost
+  - ipykernel
+  - jupyter
+  - pip
+  - pip:
+      - kagglehub
