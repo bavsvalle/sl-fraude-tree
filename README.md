@@ -50,10 +50,11 @@
 
 ```
 sl-fraude-tree/
-├── 01_eda_e_preparacao.ipynb
-├── 02_preparacao_features.ipynb
-├── 03_arvore_decisao.ipynb
-├── 04_ensemble.ipynb
+├── src/
+│   ├── 01_eda_e_preparacao.ipynb
+│   ├── 02_preparacao_features.ipynb
+│   ├── 03_arvore_decisao.ipynb
+│   └── 04_ensemble.ipynb
 ├── data/
 │   ├── Fraud_Data.csv
 │   ├── IpAddress_to_Country.csv
@@ -65,12 +66,12 @@ sl-fraude-tree/
 
 ## ⚙️ Como rodar
 
-Requer Python 3.11. Os dados já estão em `data/` (também podem ser baixados de novo via `kagglehub`, como no notebook 01).
+Requer Python 3.11. Os dados já estão em `data/`, então não é preciso credencial do Kaggle para rodar os notebooks: a célula de download do notebook 01 só é necessária se você apagar os CSVs e quiser baixá-los de novo via `kagglehub` (nesse caso, é preciso uma conta no Kaggle e o token da API, veja a [documentação do kagglehub](https://github.com/Kaggle/kagglehub)).
 
 ```
-python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && jupyter notebook 01_eda_e_preparacao.ipynb
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && jupyter notebook src/01_eda_e_preparacao.ipynb
 ```
 
-No Windows (PowerShell): `python -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements.txt; jupyter notebook 01_eda_e_preparacao.ipynb`. Se o PowerShell bloquear a ativação, rode antes `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
+No Windows (PowerShell): `python -m venv .venv; .venv\Scripts\Activate.ps1; pip install -r requirements.txt; jupyter notebook src/01_eda_e_preparacao.ipynb`. Se o PowerShell bloquear a ativação, rode antes `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
-Rode os notebooks em ordem (01 → 02 → 03 → 04). O notebook 04 é o mais demorado, por causa do `GridSearchCV` da Random Forest e do `RandomizedSearchCV` do XGBoost.
+Rode os notebooks em ordem (01 → 02 → 03 → 04), de dentro de `src/`. O notebook 04 é o mais demorado, por causa do `GridSearchCV` da Random Forest e do `RandomizedSearchCV` do XGBoost.
